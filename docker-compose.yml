@@ -1,0 +1,19 @@
+# Base compose file: settings common to every environment.
+# Combine with an override file to target an environment, e.g.:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+#   docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  webapp:
+    restart: unless-stopped
+    networks:
+      - webapp-net
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+networks:
+  webapp-net:
+    driver: bridge

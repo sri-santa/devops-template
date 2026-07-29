@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.git
+.github
+*.md
+.env*
+!.env.development
+!.env.staging
+!.env.production
+Dockerfile
+docker-compose*.yml

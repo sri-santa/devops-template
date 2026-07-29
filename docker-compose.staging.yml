@@ -1,0 +1,10 @@
+# Staging: runs the exact image CI built and pushed to GHCR. No local build,
+# so what you test here is byte-for-byte what got promoted from CI.
+services:
+  webapp:
+    image: ${WEBAPP_IMAGE:-ghcr.io/OWNER/webapp:staging}
+    container_name: webapp-staging
+    env_file:
+      - .env.staging
+    ports:
+      - '3001:3000'

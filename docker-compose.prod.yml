@@ -1,0 +1,10 @@
+# Prod: same idea as staging — pull the tagged/released image, never build
+# on the box.
+services:
+  webapp:
+    image: ${WEBAPP_IMAGE:-ghcr.io/OWNER/webapp:prod}
+    container_name: webapp-prod
+    env_file:
+      - .env.production
+    ports:
+      - '3002:3000'

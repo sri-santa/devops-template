@@ -1,0 +1,14 @@
+# Dev: built locally on the box from source, not pulled from a registry.
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_ENV: development
+    image: webapp:dev
+    container_name: webapp-dev
+    env_file:
+      - .env.development
+    ports:
+      - '3000:3000'
